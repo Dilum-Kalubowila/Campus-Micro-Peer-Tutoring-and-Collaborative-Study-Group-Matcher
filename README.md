@@ -1,0 +1,2 @@
+# Campus-Micro-Peer-Tutoring-and-Collaborative-Study-Group-Matcher
+The Campus Micro-Peer Tutoring and Collaborative Study Group Matcher is a website that connects university students through peer tutoring, study groups, and resource sharing. Students can access materials across semesters, upload resources to their current semester, request academic help, and find suitable study partners for their learning needs.
