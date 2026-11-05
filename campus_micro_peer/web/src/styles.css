@@ -1,0 +1,18 @@
+
+:root { font-family: Inter, system-ui, Arial, sans-serif; color: #172033; background: #f5f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { max-width: 1100px; margin: auto; padding: 28px; }
+header { display:flex; justify-content:space-between; padding:18px 0; border-bottom:1px solid #dce2ed; }
+header span,.muted,footer { color:#68758a; }
+.welcome { background:white; border:1px solid #e1e7f0; border-radius:16px; padding:28px; margin:28px 0; }
+.eyebrow { color:#2563eb; font-size:12px; font-weight:700; letter-spacing:.1em; }
+h1 { margin:8px 0; } h2 { margin-bottom:8px; }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px; }
+.semester { border:1px solid #dce2ed; border-radius:12px; padding:18px; background:white; text-align:left; cursor:pointer; color:#172033; }
+.semester.selected { border:2px solid #2563eb; background:#eff6ff; }
+.semester small { display:block; margin-top:6px; color:#2563eb; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
+.cards article { background:white; padding:20px; border:1px solid #e1e7f0; border-radius:14px; }
+footer { padding:28px 0; font-size:13px; }
+@media(max-width:700px) { .grid {grid-template-columns:repeat(2,1fr)} .cards {grid-template-columns:1fr} .page {padding:16px} }
