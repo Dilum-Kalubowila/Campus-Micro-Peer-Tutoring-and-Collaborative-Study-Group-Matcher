@@ -29,7 +29,14 @@ const updateProfileValidation = [
 
   body()
     .custom((value, { req }) => {
-      const unexpectedFields = Object.keys(req.body).filter(
+      const requestBody = req.body;
+      if (!requestBody ||
+          typeof requestBody !== "object" ||
+          Array.isArray(requestBody)) {
+        throw new Error("Request body must be a JSON object");
+      }
+
+      const unexpectedFields = Object.keys(requestBody).filter(
         field => !allowedFields.has(field)
       );
 
@@ -39,7 +46,7 @@ const updateProfileValidation = [
         );
       }
 
-      if (Object.keys(req.body).length === 0) {
+      if (Object.keys(requestBody).length === 0) {
         throw new Error("Provide at least one profile field to update");
       }
 

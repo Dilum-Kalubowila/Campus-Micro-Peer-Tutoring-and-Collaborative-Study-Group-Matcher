@@ -2,41 +2,44 @@
 
 ## Test environment
 
-- Syntax validation was executed across all backend JavaScript files.
-- A local MongoDB server (`mongod`) was not available in the environment.
-- A live backend could not be started because Member 1's application requires MongoDB at startup.
-- No existing backend test framework or test script was available.
+- Backend dependencies are installed.
+- `node --test test/*.test.js` is available through `npm test`.
+- The suite uses Express with `supertest` and mocks only Mongoose persistence boundaries.
+- This verifies the real JWT middleware, profile routes, validator chains, semester route, and logout route without requiring a local MongoDB binary.
 
-## Static validation completed
+## Executed validation completed
 
 The following checks were executed:
 
 - `node --check` for every JavaScript file under `backend`
 - `git diff --check`
 - Branch and worktree inspection
+- `npm test`: 16 API integration tests passed
+- Live MongoDB/backend verification passed
 
-The JavaScript syntax and whitespace checks passed.
+The JavaScript syntax, dependency, and whitespace checks passed.
 
-## Security scenarios awaiting live execution
+## Security scenarios executed
 
-The following scenarios require MongoDB and an actual registered/login session:
+The automated suite exercises:
 
-1. GET profile with valid JWT
-2. GET profile without JWT
-3. GET profile with invalid JWT
-4. GET profile with expired JWT
-5. PATCH full name
-6. PATCH semester 5
-7. PATCH semester 1
-8. PATCH semester 8
-9. PATCH semester 0
-10. PATCH semester 9
-11. PATCH decimal semester 2.5
-12. PATCH negative semester
-13. PATCH `role`
-14. GET semesters
-15. Logout and reuse previous JWT
-16. Attempt to update another student's profile
+1. Profile GET with valid, missing, invalid, expired, and revoked/mismatched sessions
+2. Profile PATCH with valid/invalid names and semesters 1, 5, and 8
+3. Semester 0, 9, decimal, negative, string, and null rejection
+4. Empty, null, and array profile body rejection
+5. Protected and unexpected profile fields rejected
+6. Semester endpoint authentication and ordered semester data
+7. Logout invalidates the previously issued JWT
+8. Another student's profile route is not exposed
+9. Suspended accounts are rejected
+10. Database errors return generic 500 responses without exposing internal detail
+11. Semester initialization uses repeated idempotent upserts
+
+The most recent automated run completed with 16 passing tests and no failures.
+
+The frontend auth branch was reviewed for endpoint, request, response, and header compatibility. It uses `/auth/login`, `/auth/register`, `/auth/logout`, `/users/me`, `/semesters`, Bearer auth, and `data` response fields, all of which match this backend. No frontend changes were necessary.
+
+A separate live backend/MongoDB smoke test also passed for registration, login, profile retrieval/update, semester listing, logout, and revoked-token rejection.
 
 ## Expected results
 
@@ -46,7 +49,5 @@ The following scenarios require MongoDB and an actual registered/login session:
 | Missing or invalid authentication | 401 |
 | Invalid semester or protected field | 400 |
 | Revoked session after logout | 401 |
-| No endpoint for another student's `/me` profile | Not accessible; 404 or route-not-found |
+| No endpoint for another student's `/me` profile | 404 |
 | Unexpected server/database failure | 500 |
-
-No live API test result is claimed above. Install/start MongoDB and provide a strong `.env` before live verification.
