@@ -7,8 +7,12 @@ const connectDB = require("./config/db");
 
 const User = require("./models/User");
 const Session = require("./models/Session");
+const Semester = require("./models/Semester");
 
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+const semesterRoutes = require("./routes/semesterRoutes");
+const { initializeSemesters } = require("./services/semesterService");
 
 const app = express();
 
@@ -27,8 +31,8 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
-
-// Member 2 routes will be connected after merging.
+app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/semesters", semesterRoutes);
 
 app.use((err, req, res, next) => {
   const status = err.status === 400 ? 400 : 500;
@@ -54,8 +58,10 @@ async function start() {
 
     await Promise.all([
       User.init(),
-      Session.init()
+      Session.init(),
+      Semester.init()
     ]);
+    await initializeSemesters();
 
     app.listen(PORT, () => {
       console.log(`API listening on port ${PORT}`);
